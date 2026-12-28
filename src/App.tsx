@@ -6,7 +6,6 @@ import { SectionRocket } from './components/SectionRocket';
 import { StackStrip } from './components/StackStrip';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
-//import { KnowledgeAreas } from './sections/KnowledgeAreas';
 import { NAV_ITEMS } from './data/profile';
 import type { SectionId } from './types/portfolio';
 
@@ -14,7 +13,10 @@ const PENDING_SECTIONS = NAV_ITEMS.filter(
   (item) =>
     item.id !== 'inicio' &&
     item.id !== 'sobre-mi' &&
-    item.id !== 'areas'
+    item.id !== 'proyectos' &&
+    item.id !== 'formacion' &&
+    item.id !== 'docencia' &&
+    item.id !== 'contacto'
 );
 
 export function App() {
@@ -54,7 +56,6 @@ export function App() {
           <Hero />
           <StackStrip />
           <About />
-          
 
           {PENDING_SECTIONS.map((item, index) => (
             <section

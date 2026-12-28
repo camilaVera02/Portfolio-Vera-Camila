@@ -1,7 +1,6 @@
 export type SectionId =  //definimos secciones del portfolio
   | 'inicio'
   | 'sobre-mi'
-  | 'areas'
   | 'proyectos'
   | 'formacion'
   | 'docencia'
