@@ -28,3 +28,18 @@ export interface ProfileData {
   linkedin: string;
   github: string;
 }
+
+export type SkillLevel = 'aplicado' | 'academico' | 'exploracion';
+
+export interface SkillItem {
+  name: string;
+  category:
+    | 'Desarrollo de software'
+    | 'Análisis de sistemas'
+    | 'Redes e infraestructura'
+    | 'Datos y persistencia'
+    | 'Inteligencia artificial'
+    | 'Gestión colaborativa';
+  level: SkillLevel;
+  note?: string;
+}

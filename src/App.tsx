@@ -2,8 +2,20 @@ import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Starfield } from './components/Starfield';
+import { SectionRocket } from './components/SectionRocket';
+import { StackStrip } from './components/StackStrip';
+import { Hero } from './sections/Hero';
+import { About } from './sections/About';
+//import { KnowledgeAreas } from './sections/KnowledgeAreas';
 import { NAV_ITEMS } from './data/profile';
 import type { SectionId } from './types/portfolio';
+
+const PENDING_SECTIONS = NAV_ITEMS.filter(
+  (item) =>
+    item.id !== 'inicio' &&
+    item.id !== 'sobre-mi' &&
+    item.id !== 'areas'
+);
 
 export function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('inicio');
@@ -32,18 +44,24 @@ export function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <div className="relative min-h-screen bg-cosmic-950 text-starlight">
         <Starfield />
         <Navbar activeSection={activeSection} />
+        <SectionRocket/>
 
-        <main className="relative z-10 pt-16">
-          {NAV_ITEMS.map((item, index) => (
+        <main className="relative z-20 pt-16">
+          <Hero />
+          <StackStrip />
+          <About />
+          
+
+          {PENDING_SECTIONS.map((item, index) => (
             <section
               key={item.id}
               id={item.id}
               className={`flex min-h-[70vh] items-center px-5 py-20 sm:px-8 ${
-                index % 2 === 1 ? 'bg-cosmic-900/50' : ''
+                index % 2 === 0 ? 'bg-cosmic-900/50' : ''
               }`}
             >
               <div className="mx-auto w-full max-w-6xl">
