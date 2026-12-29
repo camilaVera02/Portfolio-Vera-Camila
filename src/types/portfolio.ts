@@ -1,7 +1,6 @@
 export type SectionId =  //definimos secciones del portfolio
   | 'inicio'
   | 'sobre-mi'
-  | 'areas'
   | 'proyectos'
   | 'formacion'
   | 'docencia'
@@ -27,4 +26,19 @@ export interface ProfileData {
   email: string;
   linkedin: string;
   github: string;
+}
+
+export type SkillLevel = 'aplicado' | 'academico' | 'exploracion';
+
+export interface SkillItem {
+  name: string;
+  category:
+    | 'Desarrollo de software'
+    | 'Análisis de sistemas'
+    | 'Redes e infraestructura'
+    | 'Datos y persistencia'
+    | 'Inteligencia artificial'
+    | 'Gestión colaborativa';
+  level: SkillLevel;
+  note?: string;
 }

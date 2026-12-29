@@ -3,11 +3,10 @@ import type { NavItem, ProfileData } from '../types/portfolio';
 export const NAV_ITEMS: NavItem[] = [
   { id: 'inicio', code: '01', label: 'Inicio' },
   { id: 'sobre-mi', code: '02', label: 'Sobre mí' },
-  { id: 'areas', code: '03', label: 'Áreas' },
-  { id: 'proyectos', code: '04', label: 'Proyectos' },
-  { id: 'formacion', code: '05', label: 'Formación' },
-  { id: 'docencia', code: '06', label: 'Docencia' },
-  { id: 'contacto', code: '07', label: 'Contacto' },
+  { id: 'proyectos', code: '03', label: 'Proyectos' },
+  { id: 'formacion', code: '04', label: 'Formación' },
+  { id: 'docencia', code: '05', label: 'Docencia' },
+  { id: 'contacto', code: '06', label: 'Contacto' },
 ];
 
 export const PROFILE: ProfileData = {
