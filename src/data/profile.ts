@@ -5,8 +5,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'sobre-mi', code: '02', label: 'Sobre mí' },
   { id: 'proyectos', code: '03', label: 'Proyectos' },
   { id: 'formacion', code: '04', label: 'Formación' },
-  { id: 'docencia', code: '05', label: 'Docencia' },
-  { id: 'contacto', code: '06', label: 'Contacto' },
+  { id: 'contacto', code: '05', label: 'Contacto' },
 ];
 
 export const PROFILE: ProfileData = {

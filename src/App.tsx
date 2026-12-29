@@ -9,6 +9,7 @@ import { About } from './sections/About';
 import { NAV_ITEMS } from './data/profile';
 import type { SectionId } from './types/portfolio';
 import { Projects } from './components/Projects';
+import { Education } from './components/Education';
 
 const PENDING_SECTIONS = NAV_ITEMS.filter(
   (item) =>
@@ -16,7 +17,6 @@ const PENDING_SECTIONS = NAV_ITEMS.filter(
     item.id !== 'sobre-mi' &&
     item.id !== 'proyectos' &&
     item.id !== 'formacion' &&
-    item.id !== 'docencia' &&
     item.id !== 'contacto'
 );
 
@@ -58,6 +58,7 @@ export function App() {
           <StackStrip />
           <About />
           <Projects/>
+          <Education/>
 
           {PENDING_SECTIONS.map((item, index) => (
             <section

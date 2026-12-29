@@ -25,10 +25,9 @@ Diseño **cósmico y minimalista** en modo oscuro:
 
 - [x] `01` Inicio y franja de stack
 - [x] `02` Sobre mí
-- [ ] `03` Proyectos *(en exploración de diseño)*
-- [ ] `04` Formación
-- [ ] `05` Docencia
-- [ ] `06` Contacto
+- [x] `03` Proyectos 
+- [x] `04` Formación
+- [ ] `05` Contacto
 
 ## Comandos
 

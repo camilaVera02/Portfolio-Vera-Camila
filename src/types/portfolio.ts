@@ -3,7 +3,6 @@ export type SectionId =  //definimos secciones del portfolio
   | 'sobre-mi'
   | 'proyectos'
   | 'formacion'
-  | 'docencia'
   | 'contacto';
 
 export interface NavItem {
@@ -63,4 +62,21 @@ export interface Proyecto {
   destacado?: boolean;
   urlRepositorio?: string;
   urlDemo?: string;
+}
+
+export interface ItemFormacion {
+  id: string;
+  titulo: string;
+  institucion: string;
+  periodo: string;
+  estado: string;
+  descripcion: string;
+  destacados: string[];
+}
+
+export interface DestacadoDocencia {
+  titulo: string;
+  subtitulo: string;
+  descripcion: string;
+  pilares: string[];
 }

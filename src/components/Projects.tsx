@@ -90,7 +90,7 @@ export function Projects() {
           «Cada proyecto es un universo de problemas, decisiones y soluciones»
         </p>
         <p className="mt-3 font-mono text-xs tracking-[0.2em] text-[#61E6C0] uppercase">
-          01 / EXPLORACIONES
+          03 / EXPLORACIONES
         </p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
           <h2
