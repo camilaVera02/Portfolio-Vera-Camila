@@ -8,6 +8,7 @@ import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { NAV_ITEMS } from './data/profile';
 import type { SectionId } from './types/portfolio';
+import { Projects } from './components/Projects';
 
 const PENDING_SECTIONS = NAV_ITEMS.filter(
   (item) =>
@@ -56,6 +57,7 @@ export function App() {
           <Hero />
           <StackStrip />
           <About />
+          <Projects/>
 
           {PENDING_SECTIONS.map((item, index) => (
             <section
