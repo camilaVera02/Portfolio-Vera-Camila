@@ -80,3 +80,18 @@ export interface DestacadoDocencia {
   descripcion: string;
   pilares: string[];
 }
+
+export interface CanalContacto {
+  id: string;
+  etiqueta: string;
+  valor: string;
+  href: string;
+  tipo: 'correo' | 'enlace';
+}
+
+export interface DatosContacto {
+  correo: string;
+  ubicacion: string;
+  disponibilidad: string;
+  canales: CanalContacto[];
+}

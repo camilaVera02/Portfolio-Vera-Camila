@@ -10,6 +10,7 @@ import { NAV_ITEMS } from './data/profile';
 import type { SectionId } from './types/portfolio';
 import { Projects } from './components/Projects';
 import { Education } from './components/Education';
+import { Contact } from './components/Contact';
 
 const PENDING_SECTIONS = NAV_ITEMS.filter(
   (item) =>
@@ -59,6 +60,7 @@ export function App() {
           <About />
           <Projects/>
           <Education/>
+          <Contact/>
 
           {PENDING_SECTIONS.map((item, index) => (
             <section
