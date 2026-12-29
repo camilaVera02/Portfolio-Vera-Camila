@@ -27,7 +27,7 @@ Diseño **cósmico y minimalista** en modo oscuro:
 - [x] `02` Sobre mí
 - [x] `03` Proyectos 
 - [x] `04` Formación
-- [ ] `05` Contacto
+- [x] `05` Contacto
 
 ## Comandos
 
