@@ -272,7 +272,7 @@ export function Contact() {
                   delay: indice * 0.7,
                   ease: 'easeInOut',
                 }}
-                className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-[linear-gradient(90deg,transparent,rgba(140,203,255,0.12),rgba(97,230,192,0.08),transparent)] md:hidden"
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-[linear-gradient(90deg,transparent,rgba(140,203,255,0.12),rgba(97,230,192,0.08),transparent)] md:hidden"
               />
 
               <div className="relative z-10 min-w-0">
