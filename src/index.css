@@ -19,17 +19,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #030611;
-    color: #e8eeff;
   }
 
-  body {
-    background-color: #030611;
-    color: #e8eeff;
-    overflow-x: clip;
-  }
-}
-@layer base {
   html,
   body {
     color-scheme: dark;
@@ -38,6 +29,9 @@
     color: #e8eeff;
   }
 
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
 }
 
 @layer components {
