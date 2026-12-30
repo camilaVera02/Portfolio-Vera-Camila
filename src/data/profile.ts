@@ -20,7 +20,7 @@ export const PROFILE: ProfileData = {
     enabled: true,
     label: 'Disponible para oportunidades IT · Modalidad híbrida / remota',
   },
-  cvUrl: 'public/CV_Camila_Vera.pdf',
+  cvUrl: '/CV_Camila_Vera.pdf',
   email: 'camilaariadnavera@gmail.com',
   linkedin: 'www.linkedin.com/in/camila-vera-487a8624b',
   github: 'https://github.com/camilaVera02',
