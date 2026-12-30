@@ -14,16 +14,29 @@ function TituloAnimado({
   texto,
   claseColorHover = 'group-hover:text-[#8CCBFF]',
 }: PropiedadesTituloAnimado) {
+  let indiceGlobal = 0;
+
   return (
-    <span className="inline-flex flex-wrap" aria-label={texto}>
-      {texto.split('').map((caracter, indice) => (
+    <span className="inline-flex flex-wrap gap-x-[0.28em]" aria-label={texto}>
+      {texto.split(' ').map((palabra, indicePalabra) => (
         <span
-          key={`${caracter}-${indice}`}
+          key={`${palabra}-${indicePalabra}`}
           aria-hidden="true"
-          style={{ transitionDelay: `${indice * 22}ms` }}
-          className={`inline-block transition-all duration-300 ease-out group-hover:-translate-y-1.5 ${claseColorHover}`}
+          className="inline-flex whitespace-nowrap"
         >
-          {caracter === ' ' ? '\u00A0' : caracter}
+          {palabra.split('').map((caracter) => {
+            const retrasoMs = indiceGlobal * 22;
+            indiceGlobal += 1;
+            return (
+              <span
+                key={`${caracter}-${retrasoMs}`}
+                style={{ transitionDelay: `${retrasoMs}ms` }}
+                className={`inline-block transition-all duration-300 ease-out group-hover:-translate-y-1.5 ${claseColorHover}`}
+              >
+                {caracter}
+              </span>
+            );
+          })}
         </span>
       ))}
     </span>

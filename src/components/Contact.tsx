@@ -189,10 +189,10 @@ export function Contact() {
           
         </div>
 
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#8494B0]">
-         <p className="font-mono text-xs text-[#8494B0]">
-            Conversamos sobre proyectos, equipos o propuestas IT
-          </p><br/>
+        <p className="mt-4 font-mono text-xs text-[#8494B0]">
+          Conversamos sobre proyectos, equipos o propuestas IT
+        </p>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#8494B0]">
           {DATOS_CONTACTO.disponibilidad}
         </p>
         <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs text-[#8CCBFF]">
@@ -201,22 +201,30 @@ export function Contact() {
         </p>
 
         {/* Acciones directas: Gmail web + copiar correo */}
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          <a
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+        >
+          <motion.a
             href={urlGmail}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#61E6C0]/55 bg-[#61E6C0]/15 px-5 py-2.5 font-mono text-xs text-[#EAF1FF] transition hover:bg-[#61E6C0]/25"
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#61E6C0]/55 bg-[#61E6C0]/15 px-5 py-2.5 font-mono text-xs text-[#EAF1FF] transition hover:bg-[#61E6C0]/25 sm:w-auto"
           >
             <Mail className="h-4 w-4 text-[#61E6C0]" />
             Escribirme por Gmail
             <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          </motion.a>
 
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.97 }}
             onClick={copiarCorreo}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#8CCBFF]/40 bg-[#101B30]/90 px-5 py-2.5 font-mono text-xs text-[#EAF1FF] transition hover:border-[#61E6C0]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#8CCBFF]/40 bg-[#101B30]/90 px-5 py-2.5 font-mono text-xs text-[#EAF1FF] transition hover:border-[#61E6C0] sm:w-auto"
           >
             {correoCopiado ? (
               <>
@@ -229,27 +237,64 @@ export function Contact() {
                 Copiar correo
               </>
             )}
-          </button>
-        </div>
+          </motion.button>
+        </motion.div>
 
         {/* Tarjetas de canales */}
         <div className="mt-8 grid gap-3 sm:grid-cols-3">
-          {DATOS_CONTACTO.canales.map((canal) => (
-            <a
+          {DATOS_CONTACTO.canales.map((canal, indice) => (
+            <motion.a
               key={canal.id}
               href={canal.tipo === 'correo' ? urlGmail : canal.href}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between rounded-xl border border-[#1B2940] bg-[#101B30]/80 px-4 py-3.5 text-sm transition hover:border-[#8CCBFF]/60"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileTap={{ scale: 0.975 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.45,
+                delay: indice * 0.08,
+                ease: 'easeOut',
+              }}
+              className="group relative flex items-center justify-between overflow-hidden rounded-xl border border-[#1B2940] bg-[#101B30]/80 px-4 py-3.5 text-sm transition hover:border-[#8CCBFF]/60"
             >
-              <div className="min-w-0">
+              {/* Destello suave en mobile */}
+              <motion.span
+                aria-hidden="true"
+                animate={{
+                  x: ['-120%', '220%'],
+                }}
+                transition={{
+                  duration: 3.4,
+                  repeat: Infinity,
+                  repeatDelay: 2.2 + indice * 0.6,
+                  delay: indice * 0.7,
+                  ease: 'easeInOut',
+                }}
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-[linear-gradient(90deg,transparent,rgba(140,203,255,0.12),rgba(97,230,192,0.08),transparent)] md:hidden"
+              />
+
+              <div className="relative z-10 min-w-0">
                 <p className="font-mono text-[11px] text-[#8494B0]">
                   {canal.etiqueta}
                 </p>
                 <p className="truncate text-[#EAF1FF]">{canal.valor}</p>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#61E6C0]" />
-            </a>
+              <motion.span
+                aria-hidden="true"
+                animate={{ x: [0, 2, 0], y: [0, -2, 0] }}
+                transition={{
+                  duration: 2.6,
+                  delay: indice * 0.4,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                className="relative z-10 shrink-0 md:transform-none!"
+              >
+                <ArrowUpRight className="h-4 w-4 text-[#61E6C0]" />
+              </motion.span>
+            </motion.a>
           ))}
         </div>
 

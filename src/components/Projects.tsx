@@ -1,5 +1,6 @@
 import { useEffect, useState, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   ExternalLink,
@@ -45,6 +46,7 @@ export function Projects() {
     id: string,
     evento: PointerEvent<HTMLElement>
   ) => {
+    if (evento.pointerType !== 'mouse') return;
     const rectangulo = evento.currentTarget.getBoundingClientRect();
     const x = ((evento.clientX - rectangulo.left) / rectangulo.width) * 100;
     const y = ((evento.clientY - rectangulo.top) / rectangulo.height) * 100;
@@ -105,7 +107,7 @@ export function Projects() {
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {PROYECTOS.map((proyecto) => {
+          {PROYECTOS.map((proyecto, indice) => {
             const lente = mapaLentes[proyecto.id] ?? {
               x: 50,
               y: 50,
@@ -114,94 +116,145 @@ export function Projects() {
             const estaSeleccionado = proyecto.id === idSeleccionado;
 
             return (
-              <article
+              <motion.div
                 key={proyecto.id}
-                onPointerMove={(evento) =>
-                  manejarMovimientoPuntero(proyecto.id, evento)
-                }
-                onPointerLeave={() => manejarSalidaPuntero(proyecto.id)}
-                onClick={() => manejarSeleccionTarjeta(proyecto.id)}
-                style={{
-                  transform: lente.activo
-                    ? `perspective(950px) rotateX(${(50 - lente.y) * 0.07}deg) rotateY(${(lente.x - 50) * 0.07}deg) scale(1.01)`
-                    : undefined,
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileTap={{ scale: 0.985 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.5,
+                  delay: indice * 0.08,
+                  ease: 'easeOut',
                 }}
-                className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border bg-[#101B30]/85 p-6 transition duration-200 ${
-                  proyecto.destacado ? 'md:col-span-2' : ''
-                } ${
-                  estaSeleccionado
-                    ? 'border-[#8CCBFF]/75'
-                    : 'border-[#1B2940] hover:border-[#537CFF]/60'
-                }`}
+                className={proyecto.destacado ? 'md:col-span-2' : ''}
               >
-                {/* Lente gravitacional + aurora al puntero/toque */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                <article
+                  onPointerMove={(evento) =>
+                    manejarMovimientoPuntero(proyecto.id, evento)
+                  }
+                  onPointerLeave={() => manejarSalidaPuntero(proyecto.id)}
+                  onClick={() => manejarSeleccionTarjeta(proyecto.id)}
                   style={{
-                    background: `radial-gradient(240px circle at ${lente.x}% ${lente.y}%, rgba(140, 203, 255, 0.22), rgba(83, 124, 255, 0.14) 45%, rgba(97, 230, 192, 0.08) 70%, transparent 85%)`,
-                    opacity: lente.activo || estaSeleccionado ? 1 : 0.35,
+                    transform: lente.activo
+                      ? `perspective(950px) rotateX(${(50 - lente.y) * 0.07}deg) rotateY(${(lente.x - 50) * 0.07}deg) scale(1.01)`
+                      : undefined,
                   }}
-                />
-
-                {/* Anillo orbital sutil */}
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute -top-14 -right-14 h-40 w-40 rounded-full border transition duration-300 ${
-                    lente.activo
-                      ? 'scale-110 border-[#61E6C0]/50 shadow-[0_0_30px_rgba(83,124,255,0.25)]'
-                      : 'border-[#8CCBFF]/15'
+                  className={`group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border bg-[#101B30]/85 p-5 transition duration-200 max-md:transform-none! sm:p-6 ${
+                    estaSeleccionado
+                      ? 'border-[#8CCBFF]/75'
+                      : 'border-[#1B2940] hover:border-[#537CFF]/60'
                   }`}
-                />
-
-                <div className="relative z-10">
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#8494B0]">
-                    <span>
-                      {proyecto.codigoOrbita} · {proyecto.categoria} ·{' '}
-                      {proyecto.modalidad}
-                    </span>
-                    <span className="text-[#61E6C0]">{proyecto.estado}</span>
-                  </div>
-
-                  <h3 className="mt-3 font-display text-xl font-semibold text-[#EAF1FF] sm:text-2xl">
-                    {proyecto.titulo}
-                  </h3>
-
-                  <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#8494B0]">
-                    {proyecto.resumen}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {proyecto.tecnologias.map((tecnologia) => (
-                      <span
-                        key={tecnologia}
-                        className="rounded border border-[#1B2940] bg-[#0A1427]/90 px-2.5 py-1 font-mono text-[11px] text-[#EAF1FF]/90"
-                      >
-                        {tecnologia}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#1B2940]/80 pt-4">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#8CCBFF]">
-                    <Sparkles className="h-3.5 w-3.5 text-[#61E6C0]" />
-                    {lente.activo ? 'Explorando órbita' : proyecto.periodo}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={(evento) => {
-                      evento.stopPropagation();
-                      setProyectoDetalle(proyecto);
+                >
+                  {/* Lente gravitacional + aurora al puntero/toque */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                    style={{
+                      background: `radial-gradient(240px circle at ${lente.x}% ${lente.y}%, rgba(140, 203, 255, 0.22), rgba(83, 124, 255, 0.14) 45%, rgba(97, 230, 192, 0.08) 70%, transparent 85%)`,
+                      opacity: lente.activo || estaSeleccionado ? 1 : 0.35,
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#8CCBFF]/40 bg-[#0A1427]/90 px-3.5 py-1.5 font-mono text-xs text-[#EAF1FF] transition hover:border-[#61E6C0]"
-                  >
-                    Descubrir proyecto
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </article>
+                  />
+
+                  {/* Aurora flotante sutil para mobile (donde no hay cursor) */}
+                  <motion.div
+                    aria-hidden="true"
+                    animate={{
+                      x: ['-12%', '16%', '-12%'],
+                      y: ['-8%', '10%', '-8%'],
+                      opacity: [0.35, 0.72, 0.35],
+                    }}
+                    transition={{
+                      duration: 7 + indice * 1.1,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    className="pointer-events-none absolute -top-12 left-0 h-36 w-48 rounded-full bg-[radial-gradient(circle,rgba(140,203,255,0.18),rgba(97,230,192,0.08)_55%,transparent_75%)] blur-xl md:hidden"
+                  />
+
+                  {/* Anillo orbital sutil con respiración lenta */}
+                  <motion.div
+                    aria-hidden="true"
+                    animate={{
+                      scale: [1, 1.07, 1],
+                      opacity: [0.45, 0.9, 0.45],
+                    }}
+                    transition={{
+                      duration: 5.5 + indice * 0.7,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    className={`pointer-events-none absolute -top-14 -right-14 h-40 w-40 rounded-full border transition-colors duration-300 ${
+                      lente.activo
+                        ? 'border-[#61E6C0]/55 shadow-[0_0_30px_rgba(83,124,255,0.28)]'
+                        : 'border-[#8CCBFF]/20'
+                    }`}
+                  />
+
+                  <div className="relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#8494B0]">
+                      <span>
+                        {proyecto.codigoOrbita} · {proyecto.categoria} ·{' '}
+                        {proyecto.modalidad}
+                      </span>
+                      <span className="text-[#61E6C0]">{proyecto.estado}</span>
+                    </div>
+
+                    <h3 className="mt-3 font-display text-xl font-semibold text-[#EAF1FF] sm:text-2xl">
+                      {proyecto.titulo}
+                    </h3>
+
+                    <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#8494B0]">
+                      {proyecto.resumen}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {proyecto.tecnologias.map((tecnologia) => (
+                        <span
+                          key={tecnologia}
+                          className="rounded border border-[#1B2940] bg-[#0A1427]/90 px-2.5 py-1 font-mono text-[11px] text-[#EAF1FF]/90"
+                        >
+                          {tecnologia}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#1B2940]/80 pt-4">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#8CCBFF]">
+                      <motion.span
+                        animate={{
+                          scale: [1, 1.2, 1],
+                          opacity: [0.65, 1, 0.65],
+                        }}
+                        transition={{
+                          duration: 2.8,
+                          delay: indice * 0.35,
+                          repeat: Infinity,
+                          ease: 'easeInOut',
+                        }}
+                        className="inline-flex"
+                      >
+                        <Sparkles className="h-3.5 w-3.5 text-[#61E6C0]" />
+                      </motion.span>
+                      {lente.activo ? 'Explorando órbita' : proyecto.periodo}
+                    </span>
+
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.96 }}
+                      onClick={(evento) => {
+                        evento.stopPropagation();
+                        setProyectoDetalle(proyecto);
+                      }}
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#8CCBFF]/40 bg-[#0A1427]/90 px-3.5 py-2 font-mono text-xs text-[#EAF1FF] transition hover:border-[#61E6C0] sm:w-auto sm:py-1.5"
+                    >
+                      Descubrir proyecto
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </motion.button>
+                  </div>
+                </article>
+              </motion.div>
             );
           })}
         </div>
@@ -214,15 +267,15 @@ export function Projects() {
             role="dialog"
             aria-modal="true"
             aria-label={proyectoDetalle.titulo}
-            className="fixed inset-0 z-[999] flex items-center justify-center bg-[#050914]/88 p-4 pt-20 backdrop-blur-md sm:pt-6"
+            className="fixed inset-0 z-[999] flex items-center justify-center bg-[#050914]/88 p-3 backdrop-blur-md sm:p-6"
             onClick={() => setProyectoDetalle(null)}
           >
             <div
-              className="max-h-[84vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#8CCBFF]/40 bg-[#101B30] p-6 text-[#EAF1FF] shadow-2xl [color-scheme:dark]"
+              className="max-h-[88dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#8CCBFF]/40 bg-[#101B30] p-4 text-[#EAF1FF] shadow-2xl [color-scheme:dark] sm:p-6"
               onClick={(evento) => evento.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-4">
-                <div>
+                <div className="min-w-0">
                   <p className="font-mono text-xs text-[#61E6C0]">
                     {proyectoDetalle.codigoOrbita} · {proyectoDetalle.modalidad}{' '}
                     · {proyectoDetalle.periodo}
@@ -235,7 +288,7 @@ export function Projects() {
                   type="button"
                   aria-label="Cerrar ficha"
                   onClick={() => setProyectoDetalle(null)}
-                  className="rounded-lg border border-[#1B2940] p-1.5 text-[#8494B0] transition hover:border-[#8CCBFF]/60 hover:text-[#EAF1FF]"
+                  className="shrink-0 rounded-lg border border-[#1B2940] p-1.5 text-[#8494B0] transition hover:border-[#8CCBFF]/60 hover:text-[#EAF1FF]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -339,7 +392,7 @@ export function Projects() {
                 <button
                   type="button"
                   onClick={() => setProyectoDetalle(null)}
-                  className="rounded-lg border border-[#1B2940] px-3 py-1.5 text-[#EAF1FF] transition hover:border-[#8CCBFF]"
+                  className="w-full rounded-lg border border-[#1B2940] px-3 py-2 text-center text-[#EAF1FF] transition hover:border-[#8CCBFF] sm:w-auto sm:py-1.5"
                 >
                   Cerrar
                 </button>

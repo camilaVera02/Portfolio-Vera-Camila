@@ -18,10 +18,26 @@ export function Navbar({ activeSection }: NavbarProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 768) setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [open]);
+
   return (
     <header
       className={`fixed top-0 right-0 left-0 z-40 transition-colors duration-300 ${
-        scrolled
+        scrolled || open
           ? 'bg-cosmic-900/85 border-b border-ice/10 backdrop-blur-md'
           : 'bg-transparent'
       }`}
@@ -31,7 +47,7 @@ export function Navbar({ activeSection }: NavbarProps) {
           href="#inicio"
           className="font-mono text-xs tracking-[0.2em] text-starlight uppercase"
         >
-          CV <span className="text-ice/50">//</span> OBS
+          cv<span className="text-ice/50">//</span> analyst
         </a>
 
         <nav aria-label="Navegación principal" className="hidden items-center gap-6 md:flex">
@@ -72,21 +88,26 @@ export function Navbar({ activeSection }: NavbarProps) {
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          className="rounded-lg border border-ice/15 p-2 text-starlight md:hidden"
+          aria-expanded={open}
+          aria-controls="menu-movil"
+          className="shrink-0 rounded-lg border border-ice/15 p-2 text-starlight md:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {open && (
-        <div className="border-b border-ice/10 bg-cosmic-900/95 px-5 py-4 backdrop-blur-md md:hidden">
-          <nav className="flex flex-col gap-3">
+        <div
+          id="menu-movil"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-ice/10 bg-cosmic-900/95 px-5 py-4 backdrop-blur-md md:hidden"
+        >
+          <nav aria-label="Navegación móvil" className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setOpen(false)}
-                className={`font-mono text-sm ${
+                className={`flex min-h-11 items-center rounded-lg px-2 font-mono text-sm transition-colors ${
                   activeSection === item.id ? 'text-ice' : 'text-nebula'
                 }`}
               >
@@ -94,6 +115,15 @@ export function Navbar({ activeSection }: NavbarProps) {
                 {item.label}
               </a>
             ))}
+            <a
+              href={PROFILE.cvUrl}
+              download
+              onClick={() => setOpen(false)}
+              className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-ice/20 bg-cosmic-800/80 px-3.5 py-2 font-mono text-xs text-starlight transition hover:border-electric/60 hover:bg-electric/15"
+            >
+              <FileDown className="h-3.5 w-3.5 text-ice" />
+              Descargar CV
+            </a>
           </nav>
         </div>
       )}
